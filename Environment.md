@@ -5,7 +5,7 @@ of the soil simulated by the Cammisol model.
 
 The generic structure of the soil is as follows:
 
-![Cammisol grid](/images/grid.png)
+![Cammisol grid](/u2worm/cammisol/wiki/images/grid.png)
 
 - Black particles represent `PoreParticles`, that contain the soil solution and
   microorganisms.
