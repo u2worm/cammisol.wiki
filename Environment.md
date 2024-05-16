@@ -3,18 +3,52 @@
 Models in the `environment` subproject consists in features defining the shape
 of the soil simulated by the Cammisol model, and C/N/P compartments.
 
-//TODO: Describe POM and DAM
+C/N/P nutrients of the soil are distributed in several _compartments_. Each
+compartment is associated to a dynamic C/N/P quantity.
 
-The generic structure of the soil is as follows:
+// TODO: include POM in SOM
 
-![Cammisol grid](/u2worm/cammisol/wiki/images/grid.png)
+![Compartments](/u2worm/cammisol/wiki/images/compartments.svg)
 
-- Black particles represent `PoreParticles`, that contain the soil solution and
-  microorganisms.
-- Green particles represent `OrganicParticles`, that contain coarse organic
-  matter decomposable but not assimilable by microorganisms.
-- Yellow particles represent `MineralParticles`, with which chemical compounds
-  contained in the soil solution can be associated (not yet implemented).
+- Soil Organic Matter (SOM): contains all organic matter components of the soil,
+  in different forms. All compartments are represented as raw C/N/P quantities,
+  as the exact chemical speciation of each component is assumed unknown.
+  - Particular Organic Matter (POM): coarse organic matter that cannot be
+    assimilated by microorganisms, but can be decomposed. Is it itself divided
+    in two compartments.
+    - Recalcitrant OM: big and complex macromolecules, such as lignin. Proteins
+      and other N/P based nutrients are "trapped" in macro-molecules. This
+      matter is hard (or even impossible) to decompose by microorganisms.
+    - Labile OM: smaller organic compounds such as cellulose, sugars and simple
+      proteins. Contrary to the recalcitrant OM, enzymes can target specific
+      compounds in this compartment. The substrate can be attacked with enzymes
+      produced by most microorganisms.
+  - Dissolved Available Matter (DAM): contains all components assimilable by
+    microorganisms. It is constituted by C/N/P components smaller than the
+    labile OM. It contains products of the decomposition of the POM by
+    microorganisms.
+    - Dissolved Organic Matter (DOM): dissolved proteins, carboxylic acids and
+      other assimilable polymers.
+    - Dissolved Inorganic Matter (DIM): N and P in their inorganic forms (NH4,
+      NO3, PO4)
+  - Mineral Associated Matter (MAM): components associated to mineral phases due
+    to the chemical adsorption of dissolved components (not yet implemented).
+    - Mineral Associated Organic Matter (MAOM): organic matter associated to
+      mineral.
+    - Mineral Associated Inorganic Matter (MAIM): N and P ions associated to
+      minerals (mostly P ions).
+
+All those compartments are then spacialised in a 2D grid, that actually
+represents a volume of soil. Future iterations of the model plan to actually
+represent the 3D cube structure.
+
+![Cammisol space](/u2worm/cammisol/wiki/images/cammisol_space.svg)
+
+Each particle can be associated to a nutrient compartment:
+- Black cubes representing `PoreParticles`, that contains the soil solution and
+  microorganisms: DAM
+- Green cubes representing `OrganicParticles`: POM
+- Yellow cubes representing `MineralParticles`: MAM
 
 # Experiments
 
